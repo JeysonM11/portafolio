@@ -43,7 +43,7 @@ export default function ContactForm() {
           required
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all text-white placeholder-zinc-600"
+          className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/50 transition-all text-white placeholder-zinc-600"
           placeholder="tu@email.com"
         />
       </div>
@@ -65,7 +65,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="w-full bg-cyan-600 hover:bg-cyan-500 text-white py-4 rounded-lg font-medium transition-all duration-200 shadow-lg shadow-cyan-500/20"
+        className="w-full bg-primary-600 hover:bg-primary-500 text-white py-4 rounded-lg font-medium transition-all duration-200 shadow-lg shadow-primary-500/30"
       >
         Enviar Mensaje
       </button>

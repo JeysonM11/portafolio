@@ -33,9 +33,9 @@ export default function Header() {
           <a 
             href="#inicio" 
             onClick={(e) => handleNavClick(e, '#inicio')}
-            className="text-xl font-bold text-white hover:text-cyan-400 transition-colors"
+            className="text-xl font-bold text-white hover:text-primary-400 transition-colors"
           >
-            <span className="bg-gradient-to-r from-cyan-400 to-cyan-600 bg-clip-text text-transparent">JM</span>
+            <span className="bg-gradient-to-r from-primary-400 to-cyber-500 bg-clip-text text-transparent">JM</span>
           </a>
           
           <ul className="hidden md:flex space-x-8">
@@ -80,7 +80,7 @@ export default function Header() {
           <a 
             href="#contacto"
             onClick={(e) => handleNavClick(e, '#contacto')}
-            className="hidden md:block bg-cyan-600 hover:bg-cyan-500 text-white px-6 py-2 rounded-lg text-sm font-medium transition-all"
+            className="hidden md:block bg-primary-600 hover:bg-primary-500 text-white px-6 py-2 rounded-lg text-sm font-medium transition-all shadow-lg shadow-primary-500/30"
           >
             Contratar
           </a>

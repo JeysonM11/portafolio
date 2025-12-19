@@ -8,7 +8,7 @@ export default function ProfileImage() {
   return (
     <div className="flex-shrink-0">
       <div className="relative w-64 h-64 lg:w-80 lg:h-80">
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan-500 to-cyan-700 rounded-full opacity-20 blur-2xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-500 to-accent-500 rounded-full opacity-30 blur-2xl animate-pulse"></div>
         <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-zinc-800 bg-zinc-900">
           {!imageError ? (
             <img 
