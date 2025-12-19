@@ -14,36 +14,35 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
-      className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
+      className="group bg-zinc-900/50 backdrop-blur border border-zinc-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition-all duration-300"
     >
-      <div className="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-xl font-bold">
-        {project.title}
+      <div className="h-48 bg-gradient-to-br from-cyan-600/20 via-cyan-500/10 to-transparent flex items-center justify-center p-6">
+        <h3 className="text-2xl font-bold text-white text-center">{project.title}</h3>
       </div>
       
-      <div className="p-6">
-        <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-        <p className="text-gray-600 dark:text-gray-300 mb-4">
+      <div className="p-6 space-y-4">
+        <p className="text-zinc-400 text-sm leading-relaxed">
           {project.description}
         </p>
         
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm"
+              className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full text-xs font-medium"
             >
               {tech}
             </span>
           ))}
         </div>
 
-        <div className="flex gap-4">
+        <div className="flex gap-4 pt-2">
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:text-blue-800 transition"
+              className="text-sm text-zinc-400 hover:text-white transition-colors"
             >
               GitHub →
             </a>
@@ -53,7 +52,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:text-blue-800 transition"
+              className="text-sm text-cyan-400 hover:text-cyan-300 transition-colors font-medium"
             >
               Ver Proyecto →
             </a>
