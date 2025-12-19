@@ -50,11 +50,11 @@ export default function Header() {
             </li>
             <li>
               <a 
-                href="#sobre-mi"
-                onClick={(e) => handleNavClick(e, '#sobre-mi')}
+                href="#experiencia"
+                onClick={(e) => handleNavClick(e, '#experiencia')}
                 className="text-zinc-400 hover:text-white transition-colors text-sm font-medium"
               >
-                Sobre mí
+                Experiencia
               </a>
             </li>
             <li>
@@ -73,15 +73,6 @@ export default function Header() {
                 className="text-zinc-400 hover:text-white transition-colors text-sm font-medium"
               >
                 Proyectos
-              </a>
-            </li>
-            <li>
-              <a 
-                href="#contacto"
-                onClick={(e) => handleNavClick(e, '#contacto')}
-                className="text-zinc-400 hover:text-white transition-colors text-sm font-medium"
-              >
-                Contacto
               </a>
             </li>
           </ul>

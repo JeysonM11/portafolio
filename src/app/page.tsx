@@ -28,7 +28,7 @@ export default function Home() {
                   </span>
                 </h1>
                 <p className="text-xl sm:text-2xl text-zinc-400 font-light">
-                  Desarrollador Backend
+                  Desarrollador Web
                 </p>
                 <p className="text-base text-zinc-500 leading-relaxed max-w-2xl">
                   Especializado en desarrollo backend con sólida experiencia en Java, Spring Boot, PHP Laravel, 
@@ -53,7 +53,7 @@ export default function Home() {
                 Contactar
               </a>
               <a 
-                href="/assets/cv.pdf" 
+                href="/assets/jeyson-miranda.pdf" 
                 download
                 className="border border-cyan-600 text-cyan-400 hover:bg-cyan-600 hover:text-white px-8 py-4 rounded-lg font-medium transition-all duration-200 flex items-center gap-2"
               >
@@ -80,61 +80,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* About Section */}
-        <section id="sobre-mi" className="py-32 px-6 border-t border-zinc-900">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <ScrollAnimation direction="left">
-                <h2 className="text-4xl font-bold text-white mb-6">Sobre mí</h2>
-                <div className="space-y-4 text-zinc-400 leading-relaxed">
-                  <p>
-                    Soy un desarrollador Full Stack con pasión por transformar ideas en productos digitales excepcionales. 
-                    Mi enfoque está en escribir código limpio, mantenible y escalable.
-                  </p>
-                  <p>
-                    Cada proyecto es una oportunidad para aprender nuevas tecnologías y mejorar mis habilidades. 
-                    Me encanta enfrentar desafíos complejos y encontrar soluciones elegantes.
-                  </p>
-                  <p>
-                    Cuando no estoy programando, me gusta mantenerme actualizado con las últimas tendencias en tecnología 
-                    y contribuir a la comunidad de desarrolladores.
-                  </p>
-                </div>
-              </ScrollAnimation>
-
-              {/* Stats */}
-              <div className="grid grid-cols-2 gap-6">
-                <ScrollAnimation delay={0.1} direction="right">
-                  <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-cyan-500/50 transition-all">
-                    <div className="text-4xl font-bold text-cyan-500 mb-2">5+</div>
-                    <div className="text-zinc-400 text-sm">Proyectos Completados</div>
-                  </div>
-                </ScrollAnimation>
-                <ScrollAnimation delay={0.2} direction="right">
-                  <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-cyan-500/50 transition-all">
-                    <div className="text-4xl font-bold text-cyan-500 mb-2">2+</div>
-                    <div className="text-zinc-400 text-sm">Años de Experiencia</div>
-                  </div>
-                </ScrollAnimation>
-                <ScrollAnimation delay={0.3} direction="right">
-                  <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-cyan-500/50 transition-all">
-                    <div className="text-4xl font-bold text-cyan-500 mb-2">10+</div>
-                    <div className="text-zinc-400 text-sm">Tecnologías Dominadas</div>
-                  </div>
-                </ScrollAnimation>
-                <ScrollAnimation delay={0.4} direction="right">
-                  <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-cyan-500/50 transition-all">
-                    <div className="text-4xl font-bold text-cyan-500 mb-2">100%</div>
-                    <div className="text-zinc-400 text-sm">Clientes Satisfechos</div>
-                  </div>
-                </ScrollAnimation>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Experience Section */}
-        <section className="py-32 px-6 bg-zinc-900/30">
+        <section id="experiencia" className="py-32 px-6 bg-zinc-900/30">
           <div className="max-w-4xl mx-auto">
             <ScrollAnimation>
               <div className="text-center mb-20">
@@ -150,13 +97,14 @@ export default function Home() {
                   <div className="absolute -left-2 top-0 w-4 h-4 bg-cyan-500 rounded-full"></div>
                   <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                      <h3 className="text-xl font-bold text-white">Desarrollador Full Stack</h3>
-                      <span className="text-sm text-zinc-500">2023 - Presente</span>
+                      <h3 className="text-xl font-bold text-white">Pasante de Desarrollo de Software</h3>
+                      <span className="text-sm text-zinc-500">Feb 2024 - Presente</span>
                     </div>
-                    <p className="text-cyan-400 mb-3">Freelance</p>
+                    <p className="text-cyan-400 mb-3">Fundación Universitaria Tecnológico Confenalco</p>
                     <p className="text-zinc-400 leading-relaxed">
-                      Desarrollo de aplicaciones web modernas utilizando React, Next.js y Node.js. 
-                      Implementación de soluciones escalables y mantenibles para diversos clientes.
+                      Desarrollo de aplicaciones web, abarcando desde el análisis de requisitos hasta la implementación 
+                      de funcionalidades, con buenas prácticas de codificación y validación mediante pruebas para 
+                      garantizar soluciones eficientes, mantenibles y orientadas al usuario.
                     </p>
                   </div>
                 </div>
@@ -168,13 +116,14 @@ export default function Home() {
                   <div className="absolute -left-2 top-0 w-4 h-4 bg-cyan-500 rounded-full"></div>
                   <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                      <h3 className="text-xl font-bold text-white">Desarrollador Frontend</h3>
-                      <span className="text-sm text-zinc-500">2022 - 2023</span>
+                      <h3 className="text-xl font-bold text-white">Desarrollador Web</h3>
+                      <span className="text-sm text-zinc-500">May 2023 - Oct 2023</span>
                     </div>
-                    <p className="text-cyan-400 mb-3">Proyectos Personales</p>
+                    <p className="text-cyan-400 mb-3">Kncepto Digital SAS</p>
                     <p className="text-zinc-400 leading-relaxed">
-                      Creación de interfaces de usuario interactivas y responsivas. Experiencia con 
-                      frameworks modernos y mejores prácticas de desarrollo web.
+                      Optimización de funcionalidades en aplicaciones, creando soluciones escalables y de alto rendimiento. 
+                      Trabajo colaborativo para mejorar la experiencia del usuario, afrontando desafíos técnicos con 
+                      enfoque en aprendizaje continuo e innovación.
                     </p>
                   </div>
                 </div>
@@ -182,17 +131,54 @@ export default function Home() {
 
               {/* Experience Item 3 */}
               <ScrollAnimation delay={0.3}>
+                <div className="relative pl-8 border-l-2 border-cyan-500">
+                  <div className="absolute -left-2 top-0 w-4 h-4 bg-cyan-500 rounded-full"></div>
+                  <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                      <h3 className="text-xl font-bold text-white">Analista de Pruebas Funcionales</h3>
+                      <span className="text-sm text-zinc-500">Mar 2022 - Jul 2022</span>
+                    </div>
+                    <p className="text-cyan-400 mb-3">PIRA</p>
+                    <p className="text-zinc-400 leading-relaxed">
+                      Diseño y ejecución de planes y casos de prueba, asegurando una cobertura integral de las 
+                      funcionalidades de la aplicación y validando que el software cumpla con los requisitos 
+                      especificados y los estándares de calidad.
+                    </p>
+                  </div>
+                </div>
+              </ScrollAnimation>
+
+              {/* Experience Item 4 - Education */}
+              <ScrollAnimation delay={0.4}>
                 <div className="relative pl-8 border-l-2 border-zinc-800">
                   <div className="absolute -left-2 top-0 w-4 h-4 bg-zinc-700 rounded-full"></div>
                   <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                      <h3 className="text-xl font-bold text-white">Estudiante de Programación</h3>
-                      <span className="text-sm text-zinc-500">2021 - 2022</span>
+                      <h3 className="text-xl font-bold text-white">Ingeniero de Sistemas</h3>
+                      <span className="text-sm text-zinc-500">Ago 2024 - Presente</span>
                     </div>
-                    <p className="text-cyan-400 mb-3">Autodidacta</p>
+                    <p className="text-cyan-400 mb-3">Fundación Universitaria Tecnológico Confenalco</p>
                     <p className="text-zinc-400 leading-relaxed">
-                      Aprendizaje de fundamentos de programación, estructuras de datos, algoritmos 
-                      y tecnologías web modernas.
+                      Cursando el programa profesional de Ingeniería de Sistemas, profundizando en arquitecturas 
+                      de software, desarrollo de sistemas empresariales y mejores prácticas de ingeniería.
+                    </p>
+                  </div>
+                </div>
+              </ScrollAnimation>
+
+              {/* Experience Item 5 - Education */}
+              <ScrollAnimation delay={0.5}>
+                <div className="relative pl-8 border-l-2 border-zinc-800">
+                  <div className="absolute -left-2 top-0 w-4 h-4 bg-zinc-700 rounded-full"></div>
+                  <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                      <h3 className="text-xl font-bold text-white">Tecnólogo en Desarrollo de Software</h3>
+                      <span className="text-sm text-zinc-500">Ago 2021 - Jun 2024</span>
+                    </div>
+                    <p className="text-cyan-400 mb-3">Fundación Universitaria Tecnológico Confenalco · GPA: 4.80</p>
+                    <p className="text-zinc-400 leading-relaxed">
+                      Formación técnica en desarrollo de software con excelente rendimiento académico. 
+                      Fundamentos sólidos en programación, bases de datos, desarrollo web y metodologías ágiles.
                     </p>
                   </div>
                 </div>
@@ -351,8 +337,8 @@ export default function Home() {
           <div className="max-w-xl mx-auto">
             <ScrollAnimation>
               <div className="text-center mb-16">
-                <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">Contáctame</h2>
-                <p className="text-zinc-500 text-lg">¿Tienes un proyecto en mente? Hablemos</p>
+                <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">¿Listo para trabajar juntos?</h2>
+                <p className="text-zinc-500 text-lg">Estoy disponible para proyectos freelance y oportunidades laborales</p>
               </div>
             </ScrollAnimation>
             <ScrollAnimation delay={0.2}>
