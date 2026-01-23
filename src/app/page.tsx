@@ -147,17 +147,31 @@ export default function Home() {
                   </div>
                 </div>
               </ScrollAnimation>
+            </div>
+          </div>
+        </section>
 
-              {/* Experience Item 4 - Education */}
-              <ScrollAnimation delay={0.4}>
-                <div className="relative pl-8 border-l-2 border-zinc-800">
-                  <div className="absolute -left-2 top-0 w-4 h-4 bg-zinc-700 rounded-full"></div>
-                  <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all">
+        {/* Education Section */}
+        <section id="educacion" className="py-32 px-6">
+          <div className="max-w-4xl mx-auto">
+            <ScrollAnimation>
+              <div className="text-center mb-20">
+                <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">Educación</h2>
+                <p className="text-zinc-500 text-lg">Mi formación académica</p>
+              </div>
+            </ScrollAnimation>
+
+            <div className="space-y-12">
+              {/* Education Item 1 */}
+              <ScrollAnimation delay={0.1}>
+                <div className="relative pl-8 border-l-2 border-primary-500">
+                  <div className="absolute -left-2 top-0 w-4 h-4 bg-primary-500 rounded-full"></div>
+                  <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-primary-500/50 transition-all">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                       <h3 className="text-xl font-bold text-white">Ingeniero de Sistemas</h3>
                       <span className="text-sm text-zinc-500">Ago 2024 - Presente</span>
                     </div>
-                    <p className="text-cyan-400 mb-3">Fundación Universitaria Tecnológico Confenalco</p>
+                    <p className="text-primary-400 mb-3">Fundación Universitaria Tecnológico Confenalco</p>
                     <p className="text-zinc-400 leading-relaxed">
                       Cursando el programa profesional de Ingeniería de Sistemas, profundizando en arquitecturas 
                       de software, desarrollo de sistemas empresariales y mejores prácticas de ingeniería.
@@ -166,16 +180,16 @@ export default function Home() {
                 </div>
               </ScrollAnimation>
 
-              {/* Experience Item 5 - Education */}
-              <ScrollAnimation delay={0.5}>
-                <div className="relative pl-8 border-l-2 border-zinc-800">
-                  <div className="absolute -left-2 top-0 w-4 h-4 bg-zinc-700 rounded-full"></div>
-                  <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-cyan-500/50 transition-all">
+              {/* Education Item 2 */}
+              <ScrollAnimation delay={0.2}>
+                <div className="relative pl-8 border-l-2 border-primary-500">
+                  <div className="absolute -left-2 top-0 w-4 h-4 bg-primary-500 rounded-full"></div>
+                  <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 hover:border-primary-500/50 transition-all">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                       <h3 className="text-xl font-bold text-white">Tecnólogo en Desarrollo de Software</h3>
                       <span className="text-sm text-zinc-500">Ago 2021 - Jun 2024</span>
                     </div>
-                    <p className="text-cyan-400 mb-3">Fundación Universitaria Tecnológico Confenalco · GPA: 4.80</p>
+                    <p className="text-primary-400 mb-3">Fundación Universitaria Tecnológico Confenalco · GPA: 4.80</p>
                     <p className="text-zinc-400 leading-relaxed">
                       Formación técnica en desarrollo de software con excelente rendimiento académico. 
                       Fundamentos sólidos en programación, bases de datos, desarrollo web y metodologías ágiles.
