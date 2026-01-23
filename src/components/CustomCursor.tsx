@@ -6,8 +6,21 @@ export default function CustomCursor() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isPointer, setIsPointer] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
 
   useEffect(() => {
+    // Detectar dispositivos táctiles
+    const checkTouch = () => {
+      setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    };
+    
+    checkTouch();
+  }, []);
+
+  useEffect(() => {
+    // No mostrar cursor en dispositivos táctiles
+    if (isTouchDevice) return;
+
     const updatePosition = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
 
@@ -29,9 +42,10 @@ export default function CustomCursor() {
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
     };
-  }, []);
+  }, [isTouchDevice]);
 
-  if (isHidden) return null;
+  // No renderizar en dispositivos táctiles
+  if (isTouchDevice || isHidden) return null;
 
   return (
     <>

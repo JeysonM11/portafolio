@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Particle {
   x: number;
@@ -13,8 +13,26 @@ interface Particle {
 
 export default function ParticlesBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    // Detectar si es móvil
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+    };
+  }, []);
+
+  useEffect(() => {
+    // No renderizar partículas en móviles
+    if (isMobile) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -30,7 +48,8 @@ export default function ParticlesBackground() {
     window.addEventListener("resize", setCanvasSize);
 
     const particles: Particle[] = [];
-    const particleCount = 50;
+    // Reducir partículas en tablets
+    const particleCount = window.innerWidth < 1024 ? 30 : 50;
 
     // Crear partículas
     for (let i = 0; i < particleCount; i++) {

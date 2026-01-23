@@ -6,6 +6,8 @@ export default function ScrollProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    let ticking = false;
+
     const updateScrollProgress = () => {
       const scrollPx = document.documentElement.scrollTop;
       const winHeightPx =
@@ -14,10 +16,18 @@ export default function ScrollProgress() {
       const scrolled = (scrollPx / winHeightPx) * 100;
 
       setScrollProgress(scrolled);
+      ticking = false;
     };
 
-    window.addEventListener("scroll", updateScrollProgress);
-    return () => window.removeEventListener("scroll", updateScrollProgress);
+    const requestUpdate = () => {
+      if (!ticking) {
+        requestAnimationFrame(updateScrollProgress);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    return () => window.removeEventListener("scroll", requestUpdate);
   }, []);
 
   return (

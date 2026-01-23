@@ -5,18 +5,33 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+  }, []);
+
+  useEffect(() => {
+    let ticking = false;
+
     const toggleVisibility = () => {
       if (window.scrollY > 500) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
       }
+      ticking = false;
     };
 
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    const requestToggle = () => {
+      if (!ticking) {
+        requestAnimationFrame(toggleVisibility);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", requestToggle, { passive: true });
+    return () => window.removeEventListener("scroll", requestToggle);
   }, []);
 
   const scrollToTop = () => {
@@ -36,11 +51,11 @@ export default function ScrollToTop() {
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0, rotate: -180 }}
+          initial={{ opacity: 0, scale: isMobile ? 0.8 : 0, rotate: isMobile ? 0 : -180 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          exit={{ opacity: 0, scale: 0, rotate: 180 }}
-          transition={{ duration: 0.3, type: "spring", stiffness: 200 }}
-          whileHover={{ scale: 1.1, y: -5 }}
+          exit={{ opacity: 0, scale: isMobile ? 0.8 : 0, rotate: isMobile ? 0 : 180 }}
+          transition={{ duration: isMobile ? 0.2 : 0.3, type: isMobile ? "tween" : "spring", stiffness: 200 }}
+          whileHover={!isMobile ? { scale: 1.1, y: -5 } : {}}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
           className="fixed bottom-8 right-8 z-50 w-12 h-12 bg-primary-600 hover:bg-primary-500 text-white rounded-full shadow-lg shadow-primary-500/30 flex items-center justify-center group"
