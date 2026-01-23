@@ -46,6 +46,9 @@ const config: Config = {
           900: '#002b33',
         },
       },
+      animation: {
+        'spin-slow': 'spin 8s linear infinite',
+      },
     },
   },
   plugins: [],
