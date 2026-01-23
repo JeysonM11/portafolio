@@ -8,38 +8,49 @@ interface ScrollAnimationProps {
   delay?: number;
   direction?: "up" | "down" | "left" | "right";
   className?: string;
+  scale?: boolean;
+  blur?: boolean;
 }
 
 export default function ScrollAnimation({ 
   children, 
   delay = 0, 
   direction = "up",
-  className = ""
+  className = "",
+  scale = false,
+  blur = false
 }: ScrollAnimationProps) {
   const directions = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { y: 0, x: 40 },
-    right: { y: 0, x: -40 },
+    up: { y: 60, x: 0 },
+    down: { y: -60, x: 0 },
+    left: { y: 0, x: 60 },
+    right: { y: 0, x: -60 },
   };
 
   return (
     <motion.div
       initial={{ 
         opacity: 0, 
-        ...directions[direction]
+        ...directions[direction],
+        scale: scale ? 0.8 : 1,
+        filter: blur ? "blur(10px)" : "blur(0px)"
       }}
       whileInView={{ 
         opacity: 1, 
         y: 0,
-        x: 0
+        x: 0,
+        scale: 1,
+        filter: "blur(0px)"
       }}
       transition={{ 
-        duration: 0.6, 
+        duration: 0.8, 
         delay,
-        ease: "easeOut"
+        ease: [0.25, 0.4, 0.25, 1],
+        type: "spring",
+        stiffness: 100,
+        damping: 15
       }}
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, margin: "-50px", amount: 0.3 }}
       className={className}
     >
       {children}
