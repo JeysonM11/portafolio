@@ -39,8 +39,8 @@ export default function ScrollAnimation({
       initial={{ 
         opacity: 0, 
         ...directions[direction],
-        scale: scale && !isMobile ? 0.8 : 1,
-        filter: blur && !isMobile ? "blur(10px)" : "blur(0px)"
+        scale: scale ? 0.8 : 1,
+        filter: blur ? "blur(10px)" : "blur(0px)"
       }}
       whileInView={{ 
         opacity: 1, 
