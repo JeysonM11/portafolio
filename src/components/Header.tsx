@@ -17,10 +17,28 @@ export default function Header() {
     e.preventDefault();
     const element = document.querySelector(targetId);
     if (element) {
-      element.scrollIntoView({ 
-        behavior: 'smooth',
-        block: 'start'
-      });
+      const targetPosition = element.getBoundingClientRect().top + window.scrollY;
+      const startPosition = window.scrollY;
+      const distance = targetPosition - startPosition;
+      const duration = 1500; // Duración en milisegundos
+      let start: number | null = null;
+
+      const animation = (currentTime: number) => {
+        if (start === null) start = currentTime;
+        const timeElapsed = currentTime - start;
+        const progress = Math.min(timeElapsed / duration, 1);
+        
+        // Función de easing para suavizar el movimiento
+        const ease = (t: number) => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        
+        window.scrollTo(0, startPosition + distance * ease(progress));
+
+        if (timeElapsed < duration) {
+          requestAnimationFrame(animation);
+        }
+      };
+
+      requestAnimationFrame(animation);
     }
   };
 
@@ -55,6 +73,15 @@ export default function Header() {
                 className="text-zinc-400 hover:text-white transition-colors text-sm font-medium"
               >
                 Experiencia
+              </a>
+            </li>
+            <li>
+              <a 
+                href="#educacion"
+                onClick={(e) => handleNavClick(e, '#educacion')}
+                className="text-zinc-400 hover:text-white transition-colors text-sm font-medium"
+              >
+                Educación
               </a>
             </li>
             <li>

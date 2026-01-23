@@ -1,3 +1,5 @@
+"use client";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProjectCard from "@/components/ProjectCard";
@@ -6,12 +8,42 @@ import ProfileImage from "@/components/ProfileImage";
 import ScrollAnimation from "@/components/ScrollAnimation";
 import ScrollProgress from "@/components/ScrollProgress";
 import ParticlesBackground from "@/components/ParticlesBackground";
+import ScrollToTop from "@/components/ScrollToTop";
 import { projects } from "@/data/projects";
 
 export default function Home() {
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    const element = document.querySelector(targetId);
+    if (element) {
+      const targetPosition = element.getBoundingClientRect().top + window.scrollY;
+      const startPosition = window.scrollY;
+      const distance = targetPosition - startPosition;
+      const duration = 1500;
+      let start: number | null = null;
+
+      const animation = (currentTime: number) => {
+        if (start === null) start = currentTime;
+        const timeElapsed = currentTime - start;
+        const progress = Math.min(timeElapsed / duration, 1);
+        
+        const ease = (t: number) => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        
+        window.scrollTo(0, startPosition + distance * ease(progress));
+
+        if (timeElapsed < duration) {
+          requestAnimationFrame(animation);
+        }
+      };
+
+      requestAnimationFrame(animation);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-zinc-950">
       <ScrollProgress />
+      <ScrollToTop />
       <Header />
       
       <main>
@@ -56,14 +88,16 @@ export default function Home() {
             <ScrollAnimation delay={0.5}>
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-8">
                 <a 
-                  href="#proyectos" 
-                  className="bg-primary-600 hover:bg-primary-500 text-white px-8 py-4 rounded-lg font-medium transition-all duration-200 shadow-lg shadow-primary-500/30"
+                  href="#proyectos"
+                  onClick={(e) => handleSmoothScroll(e, '#proyectos')}
+                  className="bg-primary-600 hover:bg-primary-500 text-white px-8 py-4 rounded-lg font-medium transition-all duration-200 shadow-lg shadow-primary-500/30 cursor-pointer"
                 >
                   Ver Proyectos
                 </a>
                 <a 
-                  href="#contacto" 
-                  className="border border-zinc-800 hover:bg-zinc-900 text-white px-8 py-4 rounded-lg font-medium transition-all duration-200"
+                  href="#contacto"
+                  onClick={(e) => handleSmoothScroll(e, '#contacto')}
+                  className="border border-zinc-800 hover:bg-zinc-900 text-white px-8 py-4 rounded-lg font-medium transition-all duration-200 cursor-pointer"
                 >
                   Contactar
                 </a>
