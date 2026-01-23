@@ -4,8 +4,16 @@ import { useEffect, useState } from "react";
 
 export default function ScrollProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+  }, []);
+
+  useEffect(() => {
+    // Deshabilitar en móviles para evitar sobrecarga
+    if (isMobile) return;
+
     let ticking = false;
 
     const updateScrollProgress = () => {
@@ -28,7 +36,10 @@ export default function ScrollProgress() {
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
     return () => window.removeEventListener("scroll", requestUpdate);
-  }, []);
+  }, [isMobile]);
+
+  // No renderizar en móviles
+  if (isMobile) return null;
 
   return (
     <div className="fixed top-0 left-0 w-full h-1 bg-zinc-900 z-[100]">
