@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import emailjs from "@emailjs/browser";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -8,12 +9,47 @@ export default function ContactForm() {
     email: "",
     message: "",
   });
+  const [isLoading, setIsLoading] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "success" | "error" | null;
+    message: string;
+  }>({ type: null, message: "" });
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    alert("¡Mensaje enviado! (Funcionalidad de ejemplo)");
-    setFormData({ name: "", email: "", message: "" });
+    setIsLoading(true);
+    setStatus({ type: null, message: "" });
+
+    try {
+      // Configuración de EmailJS
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "",
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "",
+        {
+          title: "Nuevo mensaje de contacto", // Para el subject
+          name: formData.name, // {{name}} en la plantilla
+          from_name: formData.name, // {{from_name}} en la plantilla
+          from_email: formData.email, // {{from_email}} en la plantilla
+          email: formData.email, // {{email}} para Reply To
+          message: formData.message, // {{message}} en la plantilla
+        },
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || ""
+      );
+
+      setStatus({
+        type: "success",
+        message: "¡Mensaje enviado exitosamente! Te responderé pronto.",
+      });
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error("Error al enviar el mensaje:", error);
+      setStatus({
+        type: "error",
+        message: "Error al enviar el mensaje. Por favor, intenta de nuevo.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -63,11 +99,24 @@ export default function ContactForm() {
         />
       </div>
 
+      {status.message && (
+        <div
+          className={`p-4 rounded-lg ${
+            status.type === "success"
+              ? "bg-green-900/30 border border-green-500/50 text-green-400"
+              : "bg-red-900/30 border border-red-500/50 text-red-400"
+          }`}
+        >
+          {status.message}
+        </div>
+      )}
+
       <button
         type="submit"
-        className="w-full bg-primary-600 hover:bg-primary-500 text-white py-4 rounded-lg font-medium transition-all duration-200 shadow-lg shadow-primary-500/30"
+        disabled={isLoading}
+        className="w-full bg-primary-600 hover:bg-primary-500 text-white py-4 rounded-lg font-medium transition-all duration-200 shadow-lg shadow-primary-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        Enviar Mensaje
+        {isLoading ? "Enviando..." : "Enviar Mensaje"}
       </button>
     </form>
   );
